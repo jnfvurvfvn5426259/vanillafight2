@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "vanillafight",
+  "version": "1.0.0",
+  "name": "Vanilla Fight",
+  "description": "Toggleable anime-style combat and emotes with a vanilla look.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.vanillafight.FightMod"],
+    "client": ["com.vanillafight.FightClient"]
+  },
+  "mixins": [{ "config": "vanillafight.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.19.5", "minecraft": "~26.3", "java": ">=25", "fabric-api": "*" }
+}

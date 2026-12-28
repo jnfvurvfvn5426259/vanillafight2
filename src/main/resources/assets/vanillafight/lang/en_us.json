@@ -1,0 +1,13 @@
+{
+  "key.category.vanillafight.main": "Vanilla Fight",
+  "key.vanillafight.toggle": "Toggle Fight / Mining Mode",
+  "key.vanillafight.rush": "Skill 1: Rush Barrage",
+  "key.vanillafight.launcher": "Skill 2: Sky Launcher",
+  "key.vanillafight.slam": "Skill 3: Ground Slam",
+  "key.vanillafight.kick": "Skill 4: Comet Kick",
+  "key.vanillafight.ult": "Ultimate: Overdrive",
+  "key.vanillafight.dash": "Dash",
+  "key.vanillafight.block": "Block (hold)",
+  "key.vanillafight.emote": "Play Emote",
+  "key.vanillafight.nextemote": "Next Emote"
+}

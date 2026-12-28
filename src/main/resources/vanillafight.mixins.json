@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "com.vanillafight.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["PlayerModelMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
