@@ -174,7 +174,7 @@ public class FightMod implements ModInitializer {
         try { var f = net.minecraft.world.entity.Entity.class.getDeclaredField("invulnerableTime"); f.setAccessible(true); f.setInt(e, 0); } catch (ReflectiveOperationException ex) { throw new RuntimeException(ex); }
         if (!e.hurtServer(level, level.damageSources().playerAttack(p), amount)) return;
         e.setDeltaMovement(x, y, z);
-        if (e instanceof ServerPlayer sp) sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
+       if (e instanceof ServerPlayer sp) sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
         particles(p, e.position(), ParticleTypes.CRIT, 14);
         sound(p, SoundEvents.PLAYER_ATTACK_CRIT, 0.9f);
     }
