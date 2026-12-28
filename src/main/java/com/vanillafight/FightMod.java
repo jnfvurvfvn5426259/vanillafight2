@@ -138,7 +138,7 @@ public class FightMod implements ModInitializer {
 
     private static void move(ServerPlayer p, double x, double y, double z) {
         p.setDeltaMovement(x, y, z);
-        p.hurtMarked = true;
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(p));
     }
 
     /** Hits everything in front of the player. */
@@ -171,10 +171,10 @@ public class FightMod implements ModInitializer {
 
     private static void damage(ServerPlayer p, LivingEntity e, float amount, double x, double y, double z) {
         ServerLevel level = (ServerLevel) p.level();
-        e.invulnerableTime = 0; // lets combos connect
+        try { var f = net.minecraft.world.entity.Entity.class.getDeclaredField("invulnerableTime"); f.setAccessible(true); f.setInt(e, 0); } catch (ReflectiveOperationException ex) { throw new RuntimeException(ex); }
         if (!e.hurtServer(level, level.damageSources().playerAttack(p), amount)) return;
         e.setDeltaMovement(x, y, z);
-        e.hurtMarked = true;
+        if (e instanceof ServerPlayer sp) sp.connection.send(new net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket(sp));
         particles(p, e.position(), ParticleTypes.CRIT, 14);
         sound(p, SoundEvents.PLAYER_ATTACK_CRIT, 0.9f);
     }
